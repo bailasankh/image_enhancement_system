@@ -1,0 +1,171 @@
+file,type,split,original_id,clean_source,degradation,parameters,width,height,paired_with_clean
+development/clean/image_001_clean.png,clean_reference,development,kodim01,,,,500,500,n/a
+development/clean/image_002_clean.png,clean_reference,development,kodim02,,,,500,500,n/a
+test/clean/image_003_clean.png,clean_reference,test,kodim03,,,,500,500,n/a
+development/clean/image_004_clean.png,clean_reference,development,kodim04,,,,500,500,n/a
+test/clean/image_005_clean.png,clean_reference,test,kodim05,,,,500,500,n/a
+test/clean/image_006_clean.png,clean_reference,test,kodim06,,,,500,500,n/a
+test/clean/image_007_clean.png,clean_reference,test,kodim07,,,,500,500,n/a
+development/clean/image_008_clean.png,clean_reference,development,kodim08,,,,500,500,n/a
+test/clean/image_009_clean.png,clean_reference,test,kodim09,,,,500,500,n/a
+development/clean/image_010_clean.png,clean_reference,development,kodim10,,,,500,500,n/a
+development/clean/image_011_clean.png,clean_reference,development,kodim11,,,,500,500,n/a
+development/clean/image_012_clean.png,clean_reference,development,kodim12,,,,500,500,n/a
+test/clean/image_013_clean.png,clean_reference,test,kodim13,,,,500,500,n/a
+development/clean/image_014_clean.png,clean_reference,development,kodim14,,,,500,500,n/a
+development/clean/image_015_clean.png,clean_reference,development,kodim15,,,,500,500,n/a
+development/clean/image_016_clean.png,clean_reference,development,kodim16,,,,500,500,n/a
+development/clean/image_017_clean.png,clean_reference,development,kodim17,,,,500,500,n/a
+development/clean/image_018_clean.png,clean_reference,development,kodim18,,,,500,500,n/a
+development/clean/image_019_clean.png,clean_reference,development,kodim19,,,,500,500,n/a
+development/clean/image_020_clean.png,clean_reference,development,kodim20,,,,500,500,n/a
+development/clean/image_021_clean.png,clean_reference,development,kodim21,,,,500,500,n/a
+test/clean/image_022_clean.png,clean_reference,test,kodim22,,,,500,500,n/a
+development/clean/image_023_clean.png,clean_reference,development,kodim23,,,,500,500,n/a
+test/clean/image_024_clean.png,clean_reference,test,kodim24,,,,500,500,n/a
+development/clean/image_025_clean.png,clean_reference,development,102061,,,,321,481,n/a
+development/clean/image_026_clean.png,clean_reference,development,126007,,,,481,321,n/a
+test/clean/image_027_clean.png,clean_reference,test,219090,,,,481,321,n/a
+development/clean/image_028_clean.png,clean_reference,development,223061,,,,481,321,n/a
+test/clean/image_029_clean.png,clean_reference,test,295087,,,,481,321,n/a
+development/clean/image_030_clean.png,clean_reference,development,3096,,,,481,321,n/a
+test/real_low_light/real_DICM_01.png,real_low_light,test,DICM/01,,,,480,640,no (no reference exists)
+development/real_low_light/real_DICM_03.png,real_low_light,development,DICM/03,,,,640,480,no (no reference exists)
+development/real_low_light/real_DICM_04.png,real_low_light,development,DICM/04,,,,640,480,no (no reference exists)
+test/real_low_light/real_DICM_06.png,real_low_light,test,DICM/06,,,,640,480,no (no reference exists)
+development/real_low_light/real_DICM_09.png,real_low_light,development,DICM/09,,,,480,640,no (no reference exists)
+development/real_low_light/real_DICM_12.png,real_low_light,development,DICM/12,,,,640,480,no (no reference exists)
+test/real_low_light/real_DICM_15.png,real_low_light,test,DICM/15,,,,640,480,no (no reference exists)
+development/real_low_light/real_DICM_20.png,real_low_light,development,DICM/20,,,,480,640,no (no reference exists)
+development/real_low_light/real_DICM_22.png,real_low_light,development,DICM/22,,,,480,640,no (no reference exists)
+development/real_low_light/real_DICM_26.png,real_low_light,development,DICM/26,,,,640,480,no (no reference exists)
+test/real_low_light/real_DICM_29.png,real_low_light,test,DICM/29,,,,960,624,no (no reference exists)
+development/real_low_light/real_DICM_32.png,real_low_light,development,DICM/32,,,,960,720,no (no reference exists)
+development/real_low_light/real_LIME_01.png,real_low_light,development,LIME/1,,,,720,680,no (no reference exists)
+test/real_low_light/real_LIME_02.png,real_low_light,test,LIME/2,,,,560,420,no (no reference exists)
+development/real_low_light/real_LIME_04.png,real_low_light,development,LIME/4,,,,370,415,no (no reference exists)
+test/real_low_light/real_LIME_05.png,real_low_light,test,LIME/5,,,,2000,1500,no (no reference exists)
+development/real_low_light/real_LIME_06.png,real_low_light,development,LIME/6,,,,326,326,no (no reference exists)
+development/real_low_light/real_LIME_08.png,real_low_light,development,LIME/8,,,,490,365,no (no reference exists)
+development/real_low_light/real_LIME_09.png,real_low_light,development,LIME/9,,,,450,500,no (no reference exists)
+development/real_low_light/real_LIME_10.png,real_low_light,development,LIME/10,,,,1039,789,no (no reference exists)
+development/controlled_degradations/image_001_gaussian_noise_sigma25.png,controlled_degradation,development,,image_001_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_001_clean.png
+development/controlled_degradations/image_001_salt_pepper_amount0.05.png,controlled_degradation,development,,image_001_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_001_clean.png
+development/controlled_degradations/image_001_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_001_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_001_clean.png
+development/controlled_degradations/image_001_blur_sigma3.png,controlled_degradation,development,,image_001_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_001_clean.png
+development/controlled_degradations/image_002_gaussian_noise_sigma25.png,controlled_degradation,development,,image_002_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_002_clean.png
+development/controlled_degradations/image_002_salt_pepper_amount0.05.png,controlled_degradation,development,,image_002_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_002_clean.png
+development/controlled_degradations/image_002_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_002_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_002_clean.png
+development/controlled_degradations/image_002_blur_sigma3.png,controlled_degradation,development,,image_002_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_002_clean.png
+development/controlled_degradations/image_004_gaussian_noise_sigma25.png,controlled_degradation,development,,image_004_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_004_clean.png
+development/controlled_degradations/image_004_salt_pepper_amount0.05.png,controlled_degradation,development,,image_004_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_004_clean.png
+development/controlled_degradations/image_004_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_004_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_004_clean.png
+development/controlled_degradations/image_004_blur_sigma3.png,controlled_degradation,development,,image_004_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_004_clean.png
+development/controlled_degradations/image_008_gaussian_noise_sigma25.png,controlled_degradation,development,,image_008_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_008_clean.png
+development/controlled_degradations/image_008_salt_pepper_amount0.05.png,controlled_degradation,development,,image_008_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_008_clean.png
+development/controlled_degradations/image_008_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_008_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_008_clean.png
+development/controlled_degradations/image_008_blur_sigma3.png,controlled_degradation,development,,image_008_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_008_clean.png
+development/controlled_degradations/image_010_gaussian_noise_sigma25.png,controlled_degradation,development,,image_010_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_010_clean.png
+development/controlled_degradations/image_010_salt_pepper_amount0.05.png,controlled_degradation,development,,image_010_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_010_clean.png
+development/controlled_degradations/image_010_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_010_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_010_clean.png
+development/controlled_degradations/image_010_blur_sigma3.png,controlled_degradation,development,,image_010_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_010_clean.png
+development/controlled_degradations/image_011_gaussian_noise_sigma25.png,controlled_degradation,development,,image_011_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_011_clean.png
+development/controlled_degradations/image_011_salt_pepper_amount0.05.png,controlled_degradation,development,,image_011_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_011_clean.png
+development/controlled_degradations/image_011_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_011_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_011_clean.png
+development/controlled_degradations/image_011_blur_sigma3.png,controlled_degradation,development,,image_011_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_011_clean.png
+development/controlled_degradations/image_012_gaussian_noise_sigma25.png,controlled_degradation,development,,image_012_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_012_clean.png
+development/controlled_degradations/image_012_salt_pepper_amount0.05.png,controlled_degradation,development,,image_012_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_012_clean.png
+development/controlled_degradations/image_012_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_012_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_012_clean.png
+development/controlled_degradations/image_012_blur_sigma3.png,controlled_degradation,development,,image_012_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_012_clean.png
+development/controlled_degradations/image_014_gaussian_noise_sigma25.png,controlled_degradation,development,,image_014_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_014_clean.png
+development/controlled_degradations/image_014_salt_pepper_amount0.05.png,controlled_degradation,development,,image_014_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_014_clean.png
+development/controlled_degradations/image_014_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_014_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_014_clean.png
+development/controlled_degradations/image_014_blur_sigma3.png,controlled_degradation,development,,image_014_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_014_clean.png
+development/controlled_degradations/image_015_gaussian_noise_sigma25.png,controlled_degradation,development,,image_015_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_015_clean.png
+development/controlled_degradations/image_015_salt_pepper_amount0.05.png,controlled_degradation,development,,image_015_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_015_clean.png
+development/controlled_degradations/image_015_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_015_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_015_clean.png
+development/controlled_degradations/image_015_blur_sigma3.png,controlled_degradation,development,,image_015_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_015_clean.png
+development/controlled_degradations/image_016_gaussian_noise_sigma25.png,controlled_degradation,development,,image_016_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_016_clean.png
+development/controlled_degradations/image_016_salt_pepper_amount0.05.png,controlled_degradation,development,,image_016_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_016_clean.png
+development/controlled_degradations/image_016_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_016_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_016_clean.png
+development/controlled_degradations/image_016_blur_sigma3.png,controlled_degradation,development,,image_016_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_016_clean.png
+development/controlled_degradations/image_017_gaussian_noise_sigma25.png,controlled_degradation,development,,image_017_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_017_clean.png
+development/controlled_degradations/image_017_salt_pepper_amount0.05.png,controlled_degradation,development,,image_017_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_017_clean.png
+development/controlled_degradations/image_017_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_017_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_017_clean.png
+development/controlled_degradations/image_017_blur_sigma3.png,controlled_degradation,development,,image_017_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_017_clean.png
+development/controlled_degradations/image_018_gaussian_noise_sigma25.png,controlled_degradation,development,,image_018_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_018_clean.png
+development/controlled_degradations/image_018_salt_pepper_amount0.05.png,controlled_degradation,development,,image_018_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_018_clean.png
+development/controlled_degradations/image_018_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_018_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_018_clean.png
+development/controlled_degradations/image_018_blur_sigma3.png,controlled_degradation,development,,image_018_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_018_clean.png
+development/controlled_degradations/image_019_gaussian_noise_sigma25.png,controlled_degradation,development,,image_019_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_019_clean.png
+development/controlled_degradations/image_019_salt_pepper_amount0.05.png,controlled_degradation,development,,image_019_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_019_clean.png
+development/controlled_degradations/image_019_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_019_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_019_clean.png
+development/controlled_degradations/image_019_blur_sigma3.png,controlled_degradation,development,,image_019_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_019_clean.png
+development/controlled_degradations/image_020_gaussian_noise_sigma25.png,controlled_degradation,development,,image_020_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_020_clean.png
+development/controlled_degradations/image_020_salt_pepper_amount0.05.png,controlled_degradation,development,,image_020_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_020_clean.png
+development/controlled_degradations/image_020_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_020_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_020_clean.png
+development/controlled_degradations/image_020_blur_sigma3.png,controlled_degradation,development,,image_020_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_020_clean.png
+development/controlled_degradations/image_021_gaussian_noise_sigma25.png,controlled_degradation,development,,image_021_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_021_clean.png
+development/controlled_degradations/image_021_salt_pepper_amount0.05.png,controlled_degradation,development,,image_021_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_021_clean.png
+development/controlled_degradations/image_021_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_021_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_021_clean.png
+development/controlled_degradations/image_021_blur_sigma3.png,controlled_degradation,development,,image_021_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_021_clean.png
+development/controlled_degradations/image_023_gaussian_noise_sigma25.png,controlled_degradation,development,,image_023_clean.png,gaussian_noise,sigma25;seed=42,500,500,development/clean/image_023_clean.png
+development/controlled_degradations/image_023_salt_pepper_amount0.05.png,controlled_degradation,development,,image_023_clean.png,salt_pepper,amount0.05;seed=42,500,500,development/clean/image_023_clean.png
+development/controlled_degradations/image_023_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_023_clean.png,uneven_illumination,strength0.8;seed=42,500,500,development/clean/image_023_clean.png
+development/controlled_degradations/image_023_blur_sigma3.png,controlled_degradation,development,,image_023_clean.png,blur,sigma3;seed=42,500,500,development/clean/image_023_clean.png
+development/controlled_degradations/image_025_gaussian_noise_sigma25.png,controlled_degradation,development,,image_025_clean.png,gaussian_noise,sigma25;seed=42,321,481,development/clean/image_025_clean.png
+development/controlled_degradations/image_025_salt_pepper_amount0.05.png,controlled_degradation,development,,image_025_clean.png,salt_pepper,amount0.05;seed=42,321,481,development/clean/image_025_clean.png
+development/controlled_degradations/image_025_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_025_clean.png,uneven_illumination,strength0.8;seed=42,321,481,development/clean/image_025_clean.png
+development/controlled_degradations/image_025_blur_sigma3.png,controlled_degradation,development,,image_025_clean.png,blur,sigma3;seed=42,321,481,development/clean/image_025_clean.png
+development/controlled_degradations/image_026_gaussian_noise_sigma25.png,controlled_degradation,development,,image_026_clean.png,gaussian_noise,sigma25;seed=42,481,321,development/clean/image_026_clean.png
+development/controlled_degradations/image_026_salt_pepper_amount0.05.png,controlled_degradation,development,,image_026_clean.png,salt_pepper,amount0.05;seed=42,481,321,development/clean/image_026_clean.png
+development/controlled_degradations/image_026_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_026_clean.png,uneven_illumination,strength0.8;seed=42,481,321,development/clean/image_026_clean.png
+development/controlled_degradations/image_026_blur_sigma3.png,controlled_degradation,development,,image_026_clean.png,blur,sigma3;seed=42,481,321,development/clean/image_026_clean.png
+development/controlled_degradations/image_028_gaussian_noise_sigma25.png,controlled_degradation,development,,image_028_clean.png,gaussian_noise,sigma25;seed=42,481,321,development/clean/image_028_clean.png
+development/controlled_degradations/image_028_salt_pepper_amount0.05.png,controlled_degradation,development,,image_028_clean.png,salt_pepper,amount0.05;seed=42,481,321,development/clean/image_028_clean.png
+development/controlled_degradations/image_028_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_028_clean.png,uneven_illumination,strength0.8;seed=42,481,321,development/clean/image_028_clean.png
+development/controlled_degradations/image_028_blur_sigma3.png,controlled_degradation,development,,image_028_clean.png,blur,sigma3;seed=42,481,321,development/clean/image_028_clean.png
+development/controlled_degradations/image_030_gaussian_noise_sigma25.png,controlled_degradation,development,,image_030_clean.png,gaussian_noise,sigma25;seed=42,481,321,development/clean/image_030_clean.png
+development/controlled_degradations/image_030_salt_pepper_amount0.05.png,controlled_degradation,development,,image_030_clean.png,salt_pepper,amount0.05;seed=42,481,321,development/clean/image_030_clean.png
+development/controlled_degradations/image_030_uneven_illumination_strength0.8.png,controlled_degradation,development,,image_030_clean.png,uneven_illumination,strength0.8;seed=42,481,321,development/clean/image_030_clean.png
+development/controlled_degradations/image_030_blur_sigma3.png,controlled_degradation,development,,image_030_clean.png,blur,sigma3;seed=42,481,321,development/clean/image_030_clean.png
+test/controlled_degradations/image_003_gaussian_noise_sigma25.png,controlled_degradation,test,,image_003_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_003_clean.png
+test/controlled_degradations/image_003_salt_pepper_amount0.05.png,controlled_degradation,test,,image_003_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_003_clean.png
+test/controlled_degradations/image_003_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_003_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_003_clean.png
+test/controlled_degradations/image_003_blur_sigma3.png,controlled_degradation,test,,image_003_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_003_clean.png
+test/controlled_degradations/image_005_gaussian_noise_sigma25.png,controlled_degradation,test,,image_005_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_005_clean.png
+test/controlled_degradations/image_005_salt_pepper_amount0.05.png,controlled_degradation,test,,image_005_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_005_clean.png
+test/controlled_degradations/image_005_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_005_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_005_clean.png
+test/controlled_degradations/image_005_blur_sigma3.png,controlled_degradation,test,,image_005_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_005_clean.png
+test/controlled_degradations/image_006_gaussian_noise_sigma25.png,controlled_degradation,test,,image_006_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_006_clean.png
+test/controlled_degradations/image_006_salt_pepper_amount0.05.png,controlled_degradation,test,,image_006_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_006_clean.png
+test/controlled_degradations/image_006_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_006_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_006_clean.png
+test/controlled_degradations/image_006_blur_sigma3.png,controlled_degradation,test,,image_006_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_006_clean.png
+test/controlled_degradations/image_007_gaussian_noise_sigma25.png,controlled_degradation,test,,image_007_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_007_clean.png
+test/controlled_degradations/image_007_salt_pepper_amount0.05.png,controlled_degradation,test,,image_007_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_007_clean.png
+test/controlled_degradations/image_007_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_007_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_007_clean.png
+test/controlled_degradations/image_007_blur_sigma3.png,controlled_degradation,test,,image_007_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_007_clean.png
+test/controlled_degradations/image_009_gaussian_noise_sigma25.png,controlled_degradation,test,,image_009_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_009_clean.png
+test/controlled_degradations/image_009_salt_pepper_amount0.05.png,controlled_degradation,test,,image_009_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_009_clean.png
+test/controlled_degradations/image_009_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_009_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_009_clean.png
+test/controlled_degradations/image_009_blur_sigma3.png,controlled_degradation,test,,image_009_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_009_clean.png
+test/controlled_degradations/image_013_gaussian_noise_sigma25.png,controlled_degradation,test,,image_013_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_013_clean.png
+test/controlled_degradations/image_013_salt_pepper_amount0.05.png,controlled_degradation,test,,image_013_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_013_clean.png
+test/controlled_degradations/image_013_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_013_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_013_clean.png
+test/controlled_degradations/image_013_blur_sigma3.png,controlled_degradation,test,,image_013_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_013_clean.png
+test/controlled_degradations/image_022_gaussian_noise_sigma25.png,controlled_degradation,test,,image_022_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_022_clean.png
+test/controlled_degradations/image_022_salt_pepper_amount0.05.png,controlled_degradation,test,,image_022_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_022_clean.png
+test/controlled_degradations/image_022_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_022_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_022_clean.png
+test/controlled_degradations/image_022_blur_sigma3.png,controlled_degradation,test,,image_022_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_022_clean.png
+test/controlled_degradations/image_024_gaussian_noise_sigma25.png,controlled_degradation,test,,image_024_clean.png,gaussian_noise,sigma25;seed=42,500,500,test/clean/image_024_clean.png
+test/controlled_degradations/image_024_salt_pepper_amount0.05.png,controlled_degradation,test,,image_024_clean.png,salt_pepper,amount0.05;seed=42,500,500,test/clean/image_024_clean.png
+test/controlled_degradations/image_024_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_024_clean.png,uneven_illumination,strength0.8;seed=42,500,500,test/clean/image_024_clean.png
+test/controlled_degradations/image_024_blur_sigma3.png,controlled_degradation,test,,image_024_clean.png,blur,sigma3;seed=42,500,500,test/clean/image_024_clean.png
+test/controlled_degradations/image_027_gaussian_noise_sigma25.png,controlled_degradation,test,,image_027_clean.png,gaussian_noise,sigma25;seed=42,481,321,test/clean/image_027_clean.png
+test/controlled_degradations/image_027_salt_pepper_amount0.05.png,controlled_degradation,test,,image_027_clean.png,salt_pepper,amount0.05;seed=42,481,321,test/clean/image_027_clean.png
+test/controlled_degradations/image_027_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_027_clean.png,uneven_illumination,strength0.8;seed=42,481,321,test/clean/image_027_clean.png
+test/controlled_degradations/image_027_blur_sigma3.png,controlled_degradation,test,,image_027_clean.png,blur,sigma3;seed=42,481,321,test/clean/image_027_clean.png
+test/controlled_degradations/image_029_gaussian_noise_sigma25.png,controlled_degradation,test,,image_029_clean.png,gaussian_noise,sigma25;seed=42,481,321,test/clean/image_029_clean.png
+test/controlled_degradations/image_029_salt_pepper_amount0.05.png,controlled_degradation,test,,image_029_clean.png,salt_pepper,amount0.05;seed=42,481,321,test/clean/image_029_clean.png
+test/controlled_degradations/image_029_uneven_illumination_strength0.8.png,controlled_degradation,test,,image_029_clean.png,uneven_illumination,strength0.8;seed=42,481,321,test/clean/image_029_clean.png
+test/controlled_degradations/image_029_blur_sigma3.png,controlled_degradation,test,,image_029_clean.png,blur,sigma3;seed=42,481,321,test/clean/image_029_clean.png

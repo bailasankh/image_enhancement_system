@@ -1,0 +1,58 @@
+SPLIT INFORMATION
+Fixed random split: python random.Random(2026); clean list shuffled, first 10 = test, remaining 20 = development.
+Real low-light list shuffled with the same generator afterwards: 6 test, 14 development.
+Test images must not be used to tune any algorithm or parameter.
+
+[CLEAN]
+development  image_001_clean.png  <- kodim01
+development  image_002_clean.png  <- kodim02
+test         image_003_clean.png  <- kodim03
+development  image_004_clean.png  <- kodim04
+test         image_005_clean.png  <- kodim05
+test         image_006_clean.png  <- kodim06
+test         image_007_clean.png  <- kodim07
+development  image_008_clean.png  <- kodim08
+test         image_009_clean.png  <- kodim09
+development  image_010_clean.png  <- kodim10
+development  image_011_clean.png  <- kodim11
+development  image_012_clean.png  <- kodim12
+test         image_013_clean.png  <- kodim13
+development  image_014_clean.png  <- kodim14
+development  image_015_clean.png  <- kodim15
+development  image_016_clean.png  <- kodim16
+development  image_017_clean.png  <- kodim17
+development  image_018_clean.png  <- kodim18
+development  image_019_clean.png  <- kodim19
+development  image_020_clean.png  <- kodim20
+development  image_021_clean.png  <- kodim21
+test         image_022_clean.png  <- kodim22
+development  image_023_clean.png  <- kodim23
+test         image_024_clean.png  <- kodim24
+development  image_025_clean.png  <- 102061
+development  image_026_clean.png  <- 126007
+test         image_027_clean.png  <- 219090
+development  image_028_clean.png  <- 223061
+test         image_029_clean.png  <- 295087
+development  image_030_clean.png  <- 3096
+
+[REAL LOW-LIGHT]
+test         real_DICM_01.png
+development  real_DICM_03.png
+development  real_DICM_04.png
+test         real_DICM_06.png
+development  real_DICM_09.png
+development  real_DICM_12.png
+test         real_DICM_15.png
+development  real_DICM_20.png
+development  real_DICM_22.png
+development  real_DICM_26.png
+test         real_DICM_29.png
+development  real_DICM_32.png
+development  real_LIME_01.png
+test         real_LIME_02.png
+development  real_LIME_04.png
+test         real_LIME_05.png
+development  real_LIME_06.png
+development  real_LIME_08.png
+development  real_LIME_09.png
+development  real_LIME_10.png
