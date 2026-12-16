@@ -66,7 +66,18 @@ def main():
     p.add_argument("--blur-sigma", type=float, default=3.0)
     a = p.parse_args()
 
+    if a.noise_sigma < 0:
+        p.error("--noise-sigma must be non-negative")
+    if not 0 <= a.sp_amount <= 1:
+        p.error("--sp-amount must be between 0 and 1")
+    if not 0 <= a.illum_strength <= 1:
+        p.error("--illum-strength must be between 0 and 1")
+    if a.blur_sigma <= 0:
+        p.error("--blur-sigma must be greater than 0")
+
     out_dir = Path(a.output_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = Path(a.manifest)
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
     jobs = [
         ("gaussian_noise", f"sigma{a.noise_sigma:g}", lambda i, r: gaussian_noise(i, a.noise_sigma, r)),
         ("salt_pepper", f"amount{a.sp_amount:g}", lambda i, r: salt_pepper(i, a.sp_amount, r)),
@@ -84,14 +95,15 @@ def main():
         for kind, params, fn in jobs:
             res = fn(bgr, rng_for(a.seed, stem, kind))
             name = f"{stem}_{kind}_{params}.png"
-            cv2.imwrite(str(out_dir / name), res)
+            if not cv2.imwrite(str(out_dir / name), res):
+                p.error(f"Could not save generated image: {out_dir / name}")
             rows.append(dict(file=name, clean_source=f.name, degradation=kind, parameters=params,
                              seed=a.seed, width=res.shape[1], height=res.shape[0], split=a.split,
                              type="controlled_degradation"))
-    with open(a.manifest, "w", newline="") as fh:
+    with manifest_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else ["file"])
         w.writeheader(); w.writerows(rows)
-    print(f"Wrote {len(rows)} images -> {out_dir}; manifest -> {a.manifest}")
+    print(f"Wrote {len(rows)} images -> {out_dir}; manifest -> {manifest_path}")
 
 
 if __name__ == "__main__":

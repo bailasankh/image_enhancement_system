@@ -1,363 +1,185 @@
+"""Held-out evaluation of the development-selected, frozen pipeline."""
 
+from datetime import datetime
 from pathlib import Path
+import json
 import time
 
 import cv2
-import numpy as np
 import pandas as pd
 import streamlit as st
 
-from skimage.metrics import peak_signal_noise_ratio, structural_similarity
-
-from src.enhancement import (
-    gamma_correction,
-    contrast_stretching,
-    histogram_equalization
-)
-
-from src.spatial_filters import (
-    mean_filter,
-    median_filter,
-    gaussian_filter
-)
-
-from src.frequency_filters import low_pass_filter
+from src.enhancement import gamma_correction, histogram_equalization
+from src.metrics import calculate_psnr, calculate_ssim
+from src.pipeline import apply_pipeline
+from src.spatial_filters import median_filter
 
 
-st.set_page_config(
-    page_title="Test Set Evaluation",
-    page_icon="🧪",
-    layout="wide"
-)
+st.set_page_config(page_title="Frozen Pipeline Test Evaluation", page_icon="🧪", layout="wide")
+st.title("Held-Out Test Evaluation")
 
-st.title("Test Set Evaluation")
-st.write(
-    "Evaluate enhancement methods using the reserved test dataset."
-)
+PIPELINE = [
+    (median_filter, {"kernel_size": 3}),
+    (gamma_correction, {"gamma": 0.6}),
+    (histogram_equalization, {}),
+]
+PIPELINE_DESCRIPTION = "Median filter (3×3) → gamma correction (0.6) → histogram equalization"
 
 
 def find_dataset_root():
     project_root = Path(__file__).resolve().parents[1]
-
-    candidates = [
+    for candidate in (
         project_root / "Low_Light_Dataset" / "Low_Light_Dataset",
         project_root / "Low_Light_Dataset",
-        project_root / "dataset"
-    ]
-
-    for candidate in candidates:
-        manifest = candidate / "metadata" / "dataset_manifest.csv"
-        if manifest.exists():
+        project_root / "dataset",
+    ):
+        if (candidate / "metadata" / "dataset_manifest.csv").is_file():
             return candidate
-
     return None
 
 
 def load_rgb_image(path):
     image = cv2.imread(str(path), cv2.IMREAD_COLOR)
-
     if image is None:
         raise ValueError(f"Could not read image: {path}")
-
     return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 
-def calculate_metrics(reference, processed):
-    psnr = peak_signal_noise_ratio(
-        reference,
-        processed,
-        data_range=255
-    )
-
-    ssim = structural_similarity(
-        reference,
-        processed,
-        channel_axis=2,
-        data_range=255
-    )
-
-    return float(psnr), float(ssim)
-
-
-def get_methods():
-    return {
-        "Gamma Correction": lambda image: gamma_correction(
-            image, gamma=0.5
-        ),
-        "Contrast Stretching": lambda image: contrast_stretching(
-            image
-        ),
-        "Histogram Equalization": lambda image: histogram_equalization(
-            image
-        ),
-        "Mean Filter": lambda image: mean_filter(
-            image, kernel_size=3
-        ),
-        "Median Filter": lambda image: median_filter(
-            image, kernel_size=3
-        ),
-        "Gaussian Filter": lambda image: gaussian_filter(
-            image, kernel_size=3, sigma=0
-        ),
-        "Low-Pass Filter": lambda image: low_pass_filter(
-            image, cutoff=30
-        )
-    }
+def save_rgb_image(image, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(path), cv2.cvtColor(image, cv2.COLOR_RGB2BGR)):
+        raise OSError(f"Could not save image: {path}")
 
 
 dataset_root = find_dataset_root()
-
 if dataset_root is None:
-    st.error(
-        "Dataset not found. Check the Low_Light_Dataset folder location."
-    )
+    st.error("Dataset not found. Check the Low_Light_Dataset folder location.")
     st.stop()
 
+manifest = pd.read_csv(dataset_root / "metadata" / "dataset_manifest.csv")
+test_clean = manifest[
+    (manifest["split"] == "test") & (manifest["type"] == "clean_reference")
+]
+test_degraded = manifest[
+    (manifest["split"] == "test") & (manifest["type"] == "controlled_degradation")
+]
+test_real = manifest[
+    (manifest["split"] == "test") & (manifest["type"] == "real_low_light")
+]
 
-manifest_path = dataset_root / "metadata" / "dataset_manifest.csv"
-manifest = pd.read_csv(manifest_path)
-
-test_data = manifest[
-    (manifest["split"] == "test") &
-    (manifest["type"] == "controlled_degradation")
-].copy()
-
-test_data = test_data.reset_index(drop=True)
-
-st.subheader("Dataset Information")
-
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.metric("Test Images", len(test_data))
-
-with col2:
-    st.metric("Degradation Types", test_data["degradation"].nunique())
-
-with col3:
-    st.metric("Clean References", test_data["paired_with_clean"].nunique())
-
-
-st.subheader("Select Enhancement Methods")
-
-available_methods = list(get_methods().keys())
-
-selected_methods = st.multiselect(
-    "Methods to evaluate",
-    available_methods,
-    default=available_methods
+st.markdown(f"**Frozen pipeline:** {PIPELINE_DESCRIPTION}")
+st.caption(
+    "Pipeline order and parameters were selected using development images only. "
+    "This page evaluates that fixed choice; it has no method or parameter controls."
 )
-
-if not selected_methods:
-    st.warning("Select at least one enhancement method.")
-    st.stop()
-
-
+st.write(
+    "Development comparison used 80 paired controlled degradations. Pipelines 1 and 2 "
+    "had the same mean PSNR/SSIM to the reported precision. Pipeline 2 was retained as the "
+    "preliminary candidate; runtime differences were small and varied between runs."
+)
+st.write(
+    f"Held-out data available: {len(test_clean)} clean references, "
+    f"{len(test_degraded)} controlled degraded images, and {len(test_real)} unpaired real low-light images."
+)
 st.info(
-    "The evaluation uses controlled degraded images and their "
-    "corresponding clean reference images."
+    "PSNR and SSIM are reported only for controlled degradations with paired clean references. "
+    "Real low-light images are shown for visual review and receive no fabricated reference metrics."
 )
 
-
-if st.button("Run Test Set Evaluation", type="primary"):
-
-    methods = get_methods()
-    results = []
-    preview_data = []
-
-    progress = st.progress(0)
-    status = st.empty()
-
-    total_tasks = len(test_data) * (len(selected_methods) + 1)
-    completed_tasks = 0
-
+if st.button("Run Frozen Pipeline on Test Set", type="primary"):
+    run_folder = Path("outputs") / "test_set_evaluation" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    controlled_rows = []
+    real_rows = []
+    previews = []
+    progress = st.progress(0.0)
+    total = len(test_degraded) + len(test_real)
     try:
-        for _, row in test_data.iterrows():
-
-            degraded_path = dataset_root / row["file"]
-            clean_path = dataset_root / row["paired_with_clean"]
-
-            degraded = load_rgb_image(degraded_path)
-            clean = load_rgb_image(clean_path)
-
-            if degraded.shape != clean.shape:
-                raise ValueError(
-                    f"Image dimensions do not match: {row['file']}"
-                )
-
-            baseline_psnr, baseline_ssim = calculate_metrics(
-                clean, degraded
-            )
-
-            results.append({
+        for index, (_, row) in enumerate(test_degraded.iterrows(), start=1):
+            degraded = load_rgb_image(dataset_root / row["file"])
+            clean = load_rgb_image(dataset_root / row["paired_with_clean"])
+            if clean.shape != degraded.shape:
+                raise ValueError(f"Image dimensions do not match for {row['file']}")
+            start = time.perf_counter()
+            processed = apply_pipeline(degraded, PIPELINE)
+            elapsed = time.perf_counter() - start
+            output_name = Path(row["file"]).stem + "_frozen_pipeline.png"
+            save_rgb_image(processed, run_folder / "controlled" / output_name)
+            controlled_rows.append({
                 "Image": Path(row["file"]).name,
                 "Degradation": row["degradation"],
-                "Method": "Original Degraded",
-                "PSNR": baseline_psnr,
-                "SSIM": baseline_ssim,
-                "Time (seconds)": 0.0
+                "PSNR (dB)": calculate_psnr(clean, processed),
+                "SSIM": calculate_ssim(clean, processed),
+                "Runtime (seconds)": elapsed,
+                "Output": str(Path("controlled") / output_name),
             })
+            if len(previews) < 4:
+                previews.append((Path(row["file"]).name, clean, degraded, processed))
+            progress.progress(index / total)
 
-            completed_tasks += 1
-            progress.progress(completed_tasks / total_tasks)
+        for index, (_, row) in enumerate(test_real.iterrows(), start=1):
+            source = load_rgb_image(dataset_root / row["file"])
+            start = time.perf_counter()
+            processed = apply_pipeline(source, PIPELINE)
+            elapsed = time.perf_counter() - start
+            output_name = Path(row["file"]).stem + "_frozen_pipeline.png"
+            save_rgb_image(processed, run_folder / "real_low_light" / output_name)
+            real_rows.append({
+                "Image": Path(row["file"]).name,
+                "Runtime (seconds)": elapsed,
+                "Output": str(Path("real_low_light") / output_name),
+            })
+            if len(previews) < 7:
+                previews.append((Path(row["file"]).name, None, source, processed))
+            progress.progress((len(test_degraded) + index) / total)
 
-            for method_name in selected_methods:
-
-                start_time = time.perf_counter()
-
-                processed = methods[method_name](degraded)
-
-                elapsed_time = time.perf_counter() - start_time
-
-                psnr, ssim = calculate_metrics(
-                    clean, processed
-                )
-
-                results.append({
-                    "Image": Path(row["file"]).name,
-                    "Degradation": row["degradation"],
-                    "Method": method_name,
-                    "PSNR": psnr,
-                    "SSIM": ssim,
-                    "Time (seconds)": elapsed_time
-                })
-
-                if len(preview_data) < 3:
-                    preview_data.append({
-                        "name": method_name,
-                        "original": degraded,
-                        "processed": processed,
-                        "reference": clean
-                    })
-
-                completed_tasks += 1
-                progress.progress(completed_tasks / total_tasks)
-
-        results_df = pd.DataFrame(results)
-
-        st.session_state["test_results"] = results_df
-        st.session_state["test_previews"] = preview_data
-
-        status.success("Test Set Evaluation completed successfully!")
-
+        controlled_df = pd.DataFrame(controlled_rows)
+        real_df = pd.DataFrame(real_rows)
+        controlled_df.to_csv(run_folder / "controlled_metrics.csv", index=False)
+        real_df.to_csv(run_folder / "real_low_light_runtime.csv", index=False)
+        metadata = {
+            "evaluation": "frozen_pipeline_test_set",
+            "pipeline": [
+                {"method": fn.__name__, "parameters": params} for fn, params in PIPELINE
+            ],
+            "selection_split": "development",
+            "evaluation_split": "test",
+            "controlled_pairs": len(controlled_rows),
+            "real_low_light_images_without_reference": len(real_rows),
+            "outputs_directory": str(run_folder),
+        }
+        (run_folder / "evaluation_metadata.json").write_text(
+            json.dumps(metadata, indent=2), encoding="utf-8"
+        )
+        st.session_state["frozen_eval"] = (controlled_df, real_df, previews, str(run_folder))
     except Exception as error:
         st.error(f"Evaluation failed: {error}")
         st.stop()
 
-
-if "test_results" in st.session_state:
-
-    results_df = st.session_state["test_results"]
-
-    st.divider()
-    st.subheader("Detailed Results")
-
-    st.dataframe(
-        results_df.round(4),
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.subheader("Average Performance by Method")
-
-    summary = (
-        results_df
-        .groupby("Method")
-        .agg({
-            "PSNR": "mean",
-            "SSIM": "mean",
-            "Time (seconds)": "mean"
-        })
-        .reset_index()
-        .sort_values("PSNR", ascending=False)
-    )
-
-    st.dataframe(
-        summary.round(4),
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.subheader("Performance by Degradation Type")
-
-    degradation_summary = (
-        results_df
-        .groupby(["Degradation", "Method"])
-        .agg({
-            "PSNR": "mean",
-            "SSIM": "mean",
-            "Time (seconds)": "mean"
-        })
-        .reset_index()
-    )
-
-    st.dataframe(
-        degradation_summary.round(4),
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.subheader("PSNR Comparison")
-
-    psnr_chart = summary.set_index("Method")[["PSNR"]]
-    st.bar_chart(psnr_chart)
-
-    st.subheader("SSIM Comparison")
-
-    ssim_chart = summary.set_index("Method")[["SSIM"]]
-    st.bar_chart(ssim_chart)
-
-    csv_data = results_df.to_csv(index=False).encode("utf-8")
-
+if "frozen_eval" in st.session_state:
+    controlled_df, real_df, previews, run_folder = st.session_state["frozen_eval"]
+    st.success(f"Evaluation outputs saved in {run_folder}")
+    st.subheader("Controlled Test Degradations")
+    st.dataframe(controlled_df.round(4), width="stretch", hide_index=True)
+    summary = controlled_df.groupby("Degradation").agg(
+        Images=("Image", "count"),
+        **{"Mean PSNR (dB)": ("PSNR (dB)", "mean"), "Mean SSIM": ("SSIM", "mean"), "Mean runtime (s)": ("Runtime (seconds)", "mean")},
+    ).reset_index()
+    st.dataframe(summary.round(4), width="stretch", hide_index=True)
     st.download_button(
-        "Download Detailed Results (CSV)",
-        data=csv_data,
-        file_name="test_set_results.csv",
-        mime="text/csv"
+        "Download controlled test metrics",
+        controlled_df.to_csv(index=False).encode("utf-8"),
+        "frozen_pipeline_test_metrics.csv", "text/csv",
     )
-
-    summary_csv = summary.to_csv(index=False).encode("utf-8")
-
-    st.download_button(
-        "Download Summary (CSV)",
-        data=summary_csv,
-        file_name="test_set_summary.csv",
-        mime="text/csv"
-    )
-
-    st.divider()
-    st.subheader("Visual Examples")
-
-    previews = st.session_state.get("test_previews", [])
-
-    if previews:
-        selected_preview = st.selectbox(
-            "Select a method",
-            list(range(len(previews))),
-            format_func=lambda index: previews[index]["name"]
-        )
-
-        preview = previews[selected_preview]
-
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-            st.image(
-                preview["reference"],
-                caption="Clean Reference",
-                use_container_width=True
-            )
-
-        with col2:
-            st.image(
-                preview["original"],
-                caption="Degraded Image",
-                use_container_width=True
-            )
-
-        with col3:
-            st.image(
-                preview["processed"],
-                caption=preview["name"],
-                use_container_width=True
-            )
+    st.subheader("Unpaired Real Low-Light Images")
+    st.dataframe(real_df.round(4), width="stretch", hide_index=True)
+    st.caption("These images have no clean reference in the dataset, so only runtime and visual examples are reported.")
+    selected = st.selectbox("Visual example", list(range(len(previews))), format_func=lambda i: previews[i][0])
+    name, reference, source, processed = previews[selected]
+    columns = st.columns(3 if reference is not None else 2)
+    if reference is not None:
+        columns[0].image(reference, caption="Clean reference", width="stretch")
+        columns[1].image(source, caption="Degraded input", width="stretch")
+        columns[2].image(processed, caption="Frozen pipeline", width="stretch")
+    else:
+        columns[0].image(source, caption="Real low-light input", width="stretch")
+        columns[1].image(processed, caption="Frozen pipeline", width="stretch")

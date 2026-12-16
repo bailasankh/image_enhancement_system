@@ -16,8 +16,13 @@ metadata/dataset_manifest.csv (every file, type, split, size, clean<->degraded l
 metadata/dataset_sources.csv (source URL, dataset, license status), metadata/split_information.txt.
 
 ## Regenerate degradations
-python scripts/generate_degradations.py --input-dir development/clean --output-dir development/controlled_degradations --manifest dev.csv --split development --seed 42
-(same for test). Options: --noise-sigma 25 --sp-amount 0.05 --illum-strength 0.8 --blur-sigma 3. Output is identical on every run.
+Run from this dataset root and use a separate output directory so the validated included images remain untouched:
+
+```powershell
+python scripts/generate_degradations.py --input-dir development/clean --output-dir ../../outputs/generated_degradations/development --manifest ../../outputs/generated_degradations/development_manifest.csv --split development --seed 42
+```
+
+Repeat for the test clean folder only when regenerating the held-out data, preserving the fixed split and seed. Options: `--noise-sigma 25`, `--sp-amount 0.05`, `--illum-strength 0.8`, and `--blur-sigma 3`. Generated content is deterministic for the same seed, filenames, and parameters.
 Validate: run `python scripts/validate_dataset.py` from this folder.
 
 ## Sources (all fetched from GitHub mirrors, commit hashes in dataset_sources.csv)

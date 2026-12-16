@@ -43,6 +43,12 @@ def convolution_filter(image, kernel):
     if kernel.ndim != 2:
         raise ValueError("Kernel must be 2D")
 
+    if image.ndim != 3 or image.shape[2] != 3:
+        raise ValueError("Image must be an RGB array with three channels")
+
+    if not np.isfinite(kernel).all():
+        raise ValueError("Kernel values must be finite")
+
     if kernel.shape[0] % 2 == 0 or kernel.shape[1] % 2 == 0:
         raise ValueError("Kernel dimensions must be odd")
 
@@ -66,7 +72,8 @@ def convolution_filter(image, kernel):
         for i in range(height):
             for j in range(width):
                 region = padded[i:i + kh, j:j + kw]
-                output[i, j, channel] = np.sum(region * kernel)
+                # Flip the kernel because convolution reverses both axes.
+                output[i, j, channel] = np.sum(region * kernel[::-1, ::-1])
 
     return np.clip(output, 0, 255).astype(np.uint8)
 

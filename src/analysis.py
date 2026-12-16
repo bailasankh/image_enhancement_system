@@ -6,9 +6,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-import numpy as np
-
 def intensity_range(image):
+    if image.ndim != 3 or image.shape[2] != 3 or image.size == 0:
+        raise ValueError("intensity_range expects a non-empty RGB image")
     channels = {
         "Red": image[:, :, 0],
         "Green": image[:, :, 1],
@@ -27,8 +27,8 @@ def intensity_range(image):
 
 
 def plot_histogram(image):
-    import matplotlib.pyplot as plt
-    import numpy as np
+    if image.ndim != 3 or image.shape[2] != 3 or image.size == 0:
+        raise ValueError("plot_histogram expects a non-empty RGB image")
 
     colors = ("Red", "Green", "Blue")
 
@@ -55,6 +55,9 @@ def plot_histogram(image):
     return fig
 
 def get_neighbors(image, row, col, connectivity=4):
+    height, width = image.shape[:2]
+    if not (0 <= row < height and 0 <= col < width):
+        raise ValueError("row and col must identify a pixel inside the image")
 
     if connectivity == 4:
         directions = [
@@ -74,8 +77,6 @@ def get_neighbors(image, row, col, connectivity=4):
         raise ValueError("Connectivity must be 4 or 8")
 
     neighbors = []
-
-    height, width = image.shape[:2]
 
     for dr, dc in directions:
         r = row + dr

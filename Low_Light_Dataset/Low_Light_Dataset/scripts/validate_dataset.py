@@ -29,6 +29,35 @@ cnt = lambda t, s: sum(1 for r in man if r["type"] == t and r["split"] == s)
 print("clean dev/test:", cnt("clean_reference", "development"), cnt("clean_reference", "test"))
 print("real dev/test:", cnt("real_low_light", "development"), cnt("real_low_light", "test"))
 print("degraded dev/test:", cnt("controlled_degradation", "development"), cnt("controlled_degradation", "test"))
-if cnt("clean_reference", "development") != 20 or cnt("clean_reference", "test") != 10: errs.append("split is not 20/10")
+expected = {
+    ("clean_reference", "development"): 20,
+    ("clean_reference", "test"): 10,
+    ("real_low_light", "development"): 14,
+    ("real_low_light", "test"): 6,
+    ("controlled_degradation", "development"): 80,
+    ("controlled_degradation", "test"): 40,
+}
+for (kind, split), count in expected.items():
+    if cnt(kind, split) != count:
+        errs.append(f"expected {count} {split} {kind} rows, found {cnt(kind, split)}")
+clean_by_path = {r["file"]: r for r in man if r["type"] == "clean_reference"}
+degradation_counts = {}
+for r in man:
+    if r["type"] != "controlled_degradation":
+        continue
+    clean = clean_by_path.get(r["paired_with_clean"])
+    if clean is None:
+        errs.append("missing clean pairing " + r["file"])
+        continue
+    if clean["split"] != r["split"]:
+        errs.append("pair split mismatch " + r["file"])
+    if (clean["width"], clean["height"]) != (r["width"], r["height"]):
+        errs.append("paired dimensions differ " + r["file"])
+    key = (clean["file"], r["degradation"])
+    degradation_counts[key] = degradation_counts.get(key, 0) + 1
+if any(count != 1 for count in degradation_counts.values()):
+    errs.append("duplicate degradation for a clean image")
+if len(degradation_counts) != 30 * 4:
+    errs.append("expected four controlled degradation types for each of 30 clean images")
 print("ERRORS:" if errs else "ALL CHECKS PASSED", *errs, sep="\n")
 sys.exit(1 if errs else 0)

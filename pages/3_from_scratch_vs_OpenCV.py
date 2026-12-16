@@ -109,7 +109,7 @@ if uploaded_file is not None:
 
     st.image(
         image,
-        use_container_width=True
+        width="stretch"
     )
 
     repetitions = st.selectbox(
@@ -204,7 +204,7 @@ if uploaded_file is not None:
 
                 st.image(
                     data["scratch"],
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 st.metric(
@@ -218,7 +218,7 @@ if uploaded_file is not None:
 
                 st.image(
                     data["opencv"],
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 st.metric(
@@ -248,7 +248,7 @@ if uploaded_file is not None:
 
         st.dataframe(
             comparison_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 

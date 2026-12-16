@@ -1,0 +1,10 @@
+{
+  "name": "Frozen development-selected pipeline",
+  "selection_split": "development",
+  "steps": [
+    {"method": "median_filter", "parameters": {"kernel_size": 3}},
+    {"method": "gamma_correction", "parameters": {"gamma": 0.6}},
+    {"method": "histogram_equalization", "parameters": {}}
+  ],
+  "selection_note": "Selected after comparing three processing orders on all 80 controlled development degradations. Pipeline 1 and Pipeline 2 tie to reported PSNR/SSIM precision. Pipeline 2 retains the user's preliminary candidate; measured runtime differences between orders are small and variable. Do not tune on test images."
+}
