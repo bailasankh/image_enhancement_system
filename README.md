@@ -114,7 +114,7 @@ The frozen pipeline was then evaluated once on the 40 held-out controlled test d
 
 The official assessment requires an AI-use disclosure and individual contribution statement. AI assistance is disclosed in the technical report and `report/experiment_log.md`. Complete `report/individual_contribution_statement.md` with the actual team names and verified work split before submission; do not leave its prompts unfilled.
 
-The 20% individual practical defense cannot be completed by the project files. Each student should practice the unseen-image, parameter-prediction, neighborhood-trace, and histogram-mapping exercises in `report/practical_defense_checklist.md` and be ready to explain the code independently.
+The 20% individual practical defense cannot be completed by the project files. Each student should practice processing an unseen image, predict how gamma, kernel size, or FFT cutoff changes the result, and explain a small neighborhood or histogram calculation independently.
 
 ## Output locations
 
